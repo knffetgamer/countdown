@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lock Screen</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #03080e;
+    color: #d9f5ff;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    overflow: hidden;
+}
+
+main {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    background:
+        radial-gradient(ellipse at 50% 65%, #0b2637, transparent 65%),
+        radial-gradient(ellipse at 50% 25%, #0b1c2a, #03080e 70%);
+}
+
+/* Background grid */
+
+main::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(#55bfff0a 1px, transparent 1px),
+        linear-gradient(90deg, #55bfff0a 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse, #000, transparent 85%);
+}
+
+/* Futuristic border */
+
+.frame {
+    position: absolute;
+    inset: 2.4% 2.7%;
+    width: 94.6%;
+    height: 95.2%;
+    pointer-events: none;
+}
+
+/* Logo */
+
+.logo {
+    position: absolute;
+    top: 11%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10%;
+    max-width: 65px;
+    filter: drop-shadow(0 0 8px #42cfff55);
+}
+
+/* Clock and date */
+
+.timebox {
+    position: absolute;
+    top: 19%;
+    width: 100%;
+    text-align: center;
+}
+
+.time {
+    font-size: clamp(48px, 17vw, 120px);
+    font-weight: 200;
+    letter-spacing: .025em;
+    line-height: 1.15;
+    text-shadow: 0 0 16px #75d9ff55;
+    font-variant-numeric: tabular-nums;
+}
+
+.date {
+    font-size: clamp(10px, 3vw, 20px);
+    letter-spacing: .34em;
+    margin-top: 8px;
+    text-transform: uppercase;
+}
+
+.line {
+    height: 1px;
+    width: 24%;
+    margin: 16px auto;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #52d5ff,
+        transparent
+    );
+}
+
+/* Countdown */
+
+.count {
+    position: absolute;
+    top: 43%;
+    left: 7%;
+    width: 86%;
+    text-align: center;
+}
+
+.target {
+    font-size: clamp(9px, 2.4vw, 16px);
+    letter-spacing: .34em;
+    margin-bottom: 16px;
+}
+
+.units {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2%;
+}
+
+.unit {
+    position: relative;
+    border: 1px solid #34718c66;
+    border-radius: 6px;
+    background: linear-gradient(
+        #102b3b66,
+        #05101a99
+    );
+    padding: 3.5vw 0;
+}
+
+.unit::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 25%;
+    width: 50%;
+    height: 1px;
+    background: #a5ecff;
+    box-shadow: 0 0 9px #5ad7ff;
+}
+
+.num {
+    font-size: clamp(20px, 7vw, 50px);
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 12px #63d9ff44;
+}
+
+.label {
+    font-size: clamp(7px, 1.65vw, 12px);
+    letter-spacing: .15em;
+    margin-top: 8px;
+    color: #a6c5d5;
+}
+
+/* Arc reactor */
+
+.reactor {
+    position: absolute;
+    top: 68%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 23%;
+    max-width: 170px;
+    overflow: visible;
+}
+
+.spin {
+    transform-origin: 100px 100px;
+    animation: rotate 24s linear infinite;
+}
+
+.reverse {
+    transform-origin: 100px 100px;
+    animation: rotate 16s linear infinite reverse;
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spin, .reverse {
+        animation: none;
+    }
+}
+
+/* Optional native Samsung clock */
+
+.native .timebox {
+    visibility: hidden;
+}
+</style>
+</head>
+
+<body>
+
+<main id="wall">
+
+    <!-- Futuristic border -->
+
+    <svg class="frame"
+         viewBox="0 0 400 850"
+         preserveAspectRatio="none"
+         fill="none">
+
+        <path
+            d="M75 2H17L2 17V833L17 848H75
+               M325 2H383L398 17V833L383 848H325"
+            stroke="#2b7798"
+            stroke-width="1"/>
+
+        <path
+            d="M2 20L20 2
+               M380 2L398 20
+               M2 830L20 848
+               M380 848L398 830"
+            stroke="#53caff"
+            stroke-width="2.5"/>
+
+        <path
+            d="M2 190V270
+               M398 190V270
+               M2 590V670
+               M398 590V670"
+            stroke="#60cfff"
+            opacity=".55"/>
+
+    </svg>
+
+    <!-- Logo -->
+
+    <svg class="logo"
+         viewBox="0 0 80 80"
+         fill="none">
+
+        <path
+            d="M9 69L40 10L71 69
+               M27 42Q48 34 61 53"
+            stroke="#54d4ff"
+            stroke-width="4"
+            stroke-linejoin="round"/>
+
+    </svg>
+
+    <!-- Live clock -->
+
+    <section class="timebox">
+        <div class="time" id="time"></div>
+        <div class="date" id="date"></div>
+        <div class="line"></div>
+    </section>
+
+    <!-- Countdown -->
+
+    <section class="count">
+
+        <div class="target">19 AUGUST 2027</div>
+
+        <div class="units">
+
+            <div class="unit">
+                <div class="num" id="days">000</div>
+                <div class="label">DAYS</div>
+            </div>
+
+            <div class="unit">
+                <div class="num" id="hours">00</div>
+                <div class="label">HOURS</div>
+            </div>
+
+            <div class="unit">
+                <div class="num" id="minutes">00</div>
+                <div class="label">MINUTES</div>
+            </div>
+
+            <div class="unit">
+                <div class="num" id="seconds">00</div>
+                <div class="label">SECONDS</div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Animated arc reactor -->
+
+    <svg class="reactor"
+         viewBox="0 0 200 200"
+         fill="none">
+
+        <defs>
+            <filter id="glow">
+                <feGaussianBlur stdDeviation="3"/>
+            </filter>
+        </defs>
+
+        <path
+            d="M-125 100H-15M215 100H325"
+            stroke="#299dc7"/>
+
+        <circle
+            cx="100" cy="100" r="92"
+            stroke="#17435b"
+            stroke-width="6"/>
+
+        <circle
+            class="spin"
+            cx="100" cy="100" r="92"
+            stroke="#6edfff"
+            stroke-width="6"
+            stroke-dasharray="65 125"/>
+
+        <circle
+            cx="100" cy="100" r="78"
+            stroke="#327b9b"/>
+
+        <circle
+            class="reverse"
+            cx="100" cy="100" r="70"
+            stroke="#398aaa"
+            stroke-width="2"
+            stroke-dasharray="4 9"/>
+
+        <circle
+            cx="100" cy="100" r="57"
+            stroke="#1c4d66"/>
+
+        <path
+            d="M63 76H137L100 139Z"
+            fill="#4bd4ff"
+            opacity=".45"
+            filter="url(#glow)"/>
+
+        <path
+            d="M63 76H137L100 139Z"
+            fill="#2a9dc5"
+            stroke="#79e3ff"
+            stroke-width="3"/>
+
+        <path
+            d="M78 85H122L100 122Z"
+            fill="#0c567c"/>
+
+    </svg>
+
+</main>
+
+<script>
+
+// Countdown target
+const target = new Date(2027, 7, 19).getTime();
+
+const $ = id => document.getElementById(id);
+
+// Optional clock visibility
+if (
+    new URLSearchParams(location.search)
+        .get('clock') === 'off'
+) {
+    $('wall').classList.add('native');
+}
+
+const pad = n => String(n).padStart(2, '0');
+
+function update() {
+
+    const now = new Date();
+
+    // Update current time
+    $('time').textContent =
+        pad(now.getHours()) + ':' +
+        pad(now.getMinutes());
+
+    // Update current date
+    $('date').textContent =
+        new Intl.DateTimeFormat('en-GB', {
+            weekday: 'short',
+            day: 'numeric',
+            month: 'short'
+        })
+        .format(now)
+        .replace(/,/g, '')
+        .replace(/^(\w+) /, '$1, ');
+
+    // Calculate remaining seconds
+    const s = Math.max(
+        0,
+        Math.ceil((target - now.getTime()) / 1000)
+    );
+
+    // Update countdown
+    $('days').textContent =
+        String(Math.floor(s / 86400)).padStart(3, '0');
+
+    $('hours').textContent =
+        pad(Math.floor(s / 3600) % 24);
+
+    $('minutes').textContent =
+        pad(Math.floor(s / 60) % 60);
+
+    $('seconds').textContent =
+        pad(s % 60);
+}
+
+update();
+
+setInterval(update, 250);
+
+document.addEventListener(
+    'visibilitychange',
+    update
+);
+
+</script>
+
+</body>
+</html>
